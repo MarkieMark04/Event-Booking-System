@@ -1,0 +1,13 @@
+{
+  "name": "word-on-the-street",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "upload:cover": "node scripts/upload-cover-image.mjs",
+    "upload:profile": "node scripts/upload-profile-image.mjs"
+  },
+  "dependencies": {
+    "sharp": "^0.33.5"
+  }
+}

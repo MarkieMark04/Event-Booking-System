@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Events | Word On The Street</title>
+  <link rel="icon" type="image/png" href="img/logo-for-now-2.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-theme="dark">
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="nav-shell">
+        <a href="index.html" class="brand" aria-label="Word On The Street home">
+          <img src="img/logo-for-now-2.png" alt="Word On The Street" class="brand-logo">
+        </a>
+
+        <div class="nav-right">
+          <nav class="main-nav" aria-label="Primary">
+            <a href="index.html" class="nav-link">Discover</a>
+            <a href="event.html" class="nav-link is-active">Events</a>
+            <a href="calendar.html" class="nav-link">Calendar</a>
+            <a href="timetable.html" class="nav-link">Timetable</a>
+          </nav>
+
+          <div class="nav-actions">
+            <a href="post-event.html" class="post-event-btn">POST EVENT</a>
+            <button class="icon-btn theme-toggle-btn" type="button" aria-label="Switch to light mode" title="Switch to light mode">
+              <i class="fa-solid fa-sun theme-icon" aria-hidden="true"></i>
+            </button>
+            <a href="cart.html" class="profile-btn cart-btn" aria-label="Cart">
+              <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+            </a>
+            <a href="#" class="profile-btn" data-auth-trigger="true" aria-label="User profile">
+              <svg class="profile-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="8" r="3.5"></circle>
+                <path d="M5 19c1.6-3 4-4.5 7-4.5s5.4 1.5 7 4.5"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="events-page">
+      <section class="events-hero" aria-labelledby="events-title">
+        <h1 id="events-title" class="events-title">ALL EVENTS</h1>
+        <p class="events-copy">
+          <span class="hero-slashes">//</span>
+          Discover what's happening in the scene.
+        </p>
+      </section>
+
+      <section class="events-filters" aria-label="Event search and filters">
+        <div class="events-search-shell">
+          <div class="events-search-grid">
+            <label class="events-control has-icon events-search-control">
+              <span class="sr-only">Search events</span>
+              <i class="fa-solid fa-magnifying-glass events-control-icon" aria-hidden="true"></i>
+              <input class="events-input" type="search" name="search" placeholder="SEARCH EVENTS...">
+              <div class="events-search-results" hidden></div>
+            </label>
+
+            <div class="events-date-range" aria-label="Filter by date range">
+              <label class="events-control has-icon">
+                <span class="sr-only">Start date</span>
+                <div class="events-date-input-wrap">
+                  <input class="events-input events-date-display" type="text" placeholder="START DATE" readonly>
+                  <input class="events-date-native" type="date" name="start-date" aria-label="Start date">
+                  <i class="fa-regular fa-calendar events-control-icon" aria-hidden="true"></i>
+                </div>
+              </label>
+
+              <label class="events-control has-icon">
+                <span class="sr-only">End date</span>
+                <div class="events-date-input-wrap">
+                  <input class="events-input events-date-display" type="text" placeholder="END DATE" readonly>
+                  <input class="events-date-native" type="date" name="end-date" aria-label="End date">
+                  <i class="fa-regular fa-calendar events-control-icon" aria-hidden="true"></i>
+                </div>
+              </label>
+
+              <button class="events-date-go-btn" type="button">GO</button>
+            </div>
+
+            <label class="events-control has-icon">
+              <span class="sr-only">Sort events</span>
+              <i class="fa-solid fa-arrow-down-up-across-line events-control-icon" aria-hidden="true"></i>
+              <select class="events-select events-sort" name="sort">
+                <option>DATE: SOONEST</option>
+                <option>DATE: LATEST</option>
+                <option>PRICE: LOW TO HIGH</option>
+                <option>PRICE: HIGH TO LOW</option>
+              </select>
+              <i class="fa-solid fa-chevron-down events-control-caret" aria-hidden="true"></i>
+            </label>
+          </div>
+        </div>
+
+        <div class="events-filter-grid">
+          <label class="events-control">
+            <span class="sr-only">Filter by event type</span>
+            <select class="events-select" name="type">
+              <option>ALL TYPES</option>
+              <option>EVENT</option>
+              <option>BATTLE</option>
+              <option>CLASS</option>
+              <option>WORKSHOP</option>
+              <option>JAM</option>
+              <option>PARTIES</option>
+            </select>
+            <i class="fa-solid fa-chevron-down events-control-caret" aria-hidden="true"></i>
+          </label>
+
+          <label class="events-control">
+            <span class="sr-only">Filter by location</span>
+            <select class="events-select" name="location">
+              <option>ALL LOCATIONS</option>
+            </select>
+            <i class="fa-solid fa-chevron-down events-control-caret" aria-hidden="true"></i>
+          </label>
+
+          <div class="events-control events-style-control">
+            <span class="sr-only">Filter by style</span>
+            <select class="events-select events-style-native" name="style" aria-hidden="true" tabindex="-1">
+              <option>ALL</option>
+              <option>OPEN STYLES</option>
+              <option>BREAKING</option>
+              <option>HIP HOP</option>
+              <option>HOUSE</option>
+              <option>WAACKING</option>
+              <option>LOCKING</option>
+              <option>POPPING</option>
+              <option>VOGUE</option>
+              <option>KRUMP</option>
+              <option>SALSA</option>
+              <option>BALLROOM</option>
+            </select>
+            <button class="events-style-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+              <span class="events-style-trigger-label">ALL</span>
+              <i class="fa-solid fa-chevron-down events-control-caret" aria-hidden="true"></i>
+            </button>
+            <div class="events-style-menu" role="listbox" hidden>
+              <button class="events-style-option is-selected" type="button" data-value="ALL">ALL</button>
+              <button class="events-style-option" type="button" data-value="OPEN STYLES">OPEN STYLES</button>
+              <button class="events-style-option" type="button" data-value="BREAKING">BREAKING</button>
+              <button class="events-style-option" type="button" data-value="HIP HOP">HIP HOP</button>
+              <button class="events-style-option" type="button" data-value="HOUSE">HOUSE</button>
+              <button class="events-style-option" type="button" data-value="WAACKING">WAACKING</button>
+              <button class="events-style-option" type="button" data-value="LOCKING">LOCKING</button>
+              <button class="events-style-option" type="button" data-value="POPPING">POPPING</button>
+              <button class="events-style-option" type="button" data-value="VOGUE">VOGUE</button>
+              <button class="events-style-option" type="button" data-value="KRUMP">KRUMP</button>
+              <button class="events-style-option" type="button" data-value="SALSA">SALSA</button>
+              <button class="events-style-option" type="button" data-value="BALLROOM">BALLROOM</button>
+            </div>
+          </div>
+
+          <label class="events-control">
+            <span class="sr-only">Minimum price</span>
+            <input class="events-input" type="text" name="min-price" placeholder="MIN $">
+          </label>
+
+          <div class="events-range-separator" aria-hidden="true">-</div>
+
+          <label class="events-control">
+            <span class="sr-only">Maximum price</span>
+            <input class="events-input" type="text" name="max-price" placeholder="MAX $">
+          </label>
+        </div>
+      </section>
+
+      <section class="events-card-grid" aria-label="Event results"></section>
+    </main>
+
+    <footer class="site-footer" aria-label="Site footer">
+      <div class="site-footer-grid">
+        <section class="site-footer-brand">
+          <img src="img/logo-for-now-2.png" alt="Word On The Street" class="site-footer-brand-logo">
+          <p class="site-footer-copy">Connecting the street dance community through events, workshops, and culture.</p>
+        </section>
+
+        <nav class="site-footer-column" aria-label="Legal">
+          <h3 class="site-footer-heading">Legal</h3>
+          <a href="#" class="site-footer-link">Privacy Policy</a>
+          <a href="#" class="site-footer-link">Terms of Service</a>
+          <a href="#" class="site-footer-link">Payments &amp; Refunds</a>
+        </nav>
+
+        <section class="site-footer-column" aria-labelledby="footer-support-title">
+          <h3 id="footer-support-title" class="site-footer-heading">Support</h3>
+          <a href="mailto:hello@wordonthestreet.net" class="site-footer-link">hello@wordonthestreet.net</a>
+          <a href="#" class="site-footer-link">Live Chat</a>
+        </section>
+
+        <section class="site-footer-column" aria-labelledby="footer-newsletter-title">
+          <h3 id="footer-newsletter-title" class="site-footer-heading">Newsletter</h3>
+          <p class="site-footer-copy site-footer-copy-compact">Stay in the loop with the latest drops.</p>
+          <form class="site-footer-form">
+            <label class="sr-only" for="footer-email-event">Email address</label>
+            <input id="footer-email-event" class="site-footer-input" type="email" name="email" placeholder="Enter your email">
+            <button class="site-footer-btn" type="submit">Sub</button>
+          </form>
+        </section>
+      </div>
+
+      <div class="site-footer-bottom">
+        <p class="site-footer-copyright">&copy; <span class="site-footer-year"></span> Word on the Street. All rights reserved.</p>
+        <p class="site-footer-powered">Powered by Dashing Web Designs</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
+
